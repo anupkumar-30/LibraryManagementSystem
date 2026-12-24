@@ -1,15 +1,57 @@
+import prototypepattern.GameCharacter;
+import prototypepattern.GameCharacterRegistry;
+import prototypepattern.Weapon;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Weapon sword = new Weapon("Sword", 20);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        GameCharacter warrior =
+                new GameCharacter("Warrior", 100, 50, sword);
+
+        GameCharacter clone = warrior.cloneCharacter();
+        clone.getWeapon().setDamage(100);
+
+        System.out.println(warrior.getWeapon().getDamage());
+        System.out.println(clone);
+
+        /***-------------------------------------/
+         *
+         */
+
+        GameCharacter warrior1 = new GameCharacter(
+                "Warrior", 100, 50, new Weapon("Sword", 20)
+        );
+
+        GameCharacterRegistry registry = new GameCharacterRegistry();
+
+        registry.register("warrior", warrior1);
+
+        GameCharacter copy1 = registry.getCharacter("warrior");
+        GameCharacter copy2 = registry.getCharacter("warrior");
+
+        copy1.setHealth(50);
+        copy1.getWeapon().setDamage(100);
+
+        System.out.println(warrior1.getHealth());
+        System.out.println(warrior1.getWeapon().getDamage());
+
+        System.out.println(copy1.getHealth());
+        System.out.println(copy1.getWeapon().getDamage());
+
+        System.out.println(copy2.getHealth());
+        System.out.println(copy2.getWeapon().getDamage());
+
+        registry.register("warrior1",warrior1);
+
+        GameCharacter copy3 = registry.getCharacter("warrior1");
+
+        copy3.setHealth(50);
+        copy3.getWeapon().setDamage(100);
+        System.out.println(warrior1.getHealth());
+        System.out.println(warrior1.getWeapon().getDamage());
+
     }
 }
